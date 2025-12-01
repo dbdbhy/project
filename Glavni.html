@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W.P.E Рыболовный магазин</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .welcome-banner {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .header {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .header p {
+            font-size: 1rem;
+            color: #333;
+        }
+        .slider-image {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+        }
+        .carousel-caption h5 {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .btn-main {
+            display: block;
+            margin: 20px auto;
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .btn-main:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        .features {
+            margin-top: 20px;
+        }
+        .feature-card {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        .feature-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            background-color: #f9f9f9;
+        }
+        .feature-card img {
+            margin-bottom: 15px;
+            width: 60px;
+            height: 60px;
+        }
+        .feature-card h6 {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .feature-card p {
+            color: #555;
+            margin-bottom: 10px;
+        }
+        .feature-card a {
+            display: inline-block;
+            color: #007bff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        .feature-card a:hover {
+            color: #0056b3;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px 0;
+            margin-top: 40px;
+            text-align: center;
+            border-top: 1px solid #ddd;
+        }
+        .footer h6 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #333;
+        }
+        .footer p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        .footer .btn-about {
+            margin-top: 10px;
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        .footer .btn-about:hover {
+            background-color: #0056b3;
+        }
+        .footer .btn-shop {
+            margin-top: 10px;
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        .footer .btn-shop:hover {
+            background-color: #0056b3;
+        }
+        .product-item {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            transition: box-shadow 0.3s, transform 0.3s;
+            height: 100%;
+            text-align: center;
+        }
+        .product-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+        .product-item h5 {
+            font-size: 1.1rem;
+            margin: 10px 0;
+        }
+        .product-item p {
+            font-size: 0.9rem;
+            color: #555;
+            margin: 0;
+        }
+        .product-item .price {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .product-item .btn-cart {
+            margin-top: 15px;
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        .product-item .btn-cart:hover {
+            background-color: #0056b3;
+        }
+        .modal-lg {
+            max-width: 90%;
+        }
+        .modal-body {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .col-6.col-md-3 {
+            flex: 0 0 calc(25% - 20px);
+        }
+        .cart-modal .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .cart-modal .cart-item h6 {
+            margin: 0;
+            font-size: 1rem;
+        }
+        .cart-modal .cart-item .btn-remove {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        .cart-modal .cart-item .btn-remove:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <!-- Синяя вставка с текстом "Добро пожаловать" -->
+    <div class="welcome-banner">
+        Добро пожаловать в наш магазин!
+    </div>
+
+    <div class="header">
+        <img src="лого рыбалка.jpg" alt="W.P.E Logo" style="max-height: 120px;">
+        <h1>M.Z.S Рыболовный интернет магазин</h1>
+        <p>«Ваш улов начинается здесь!» — лучший рыболовный магазин для ваших потребностей!</p>
+        <p style="font-size: 1.2rem; color: #007bff;"><strong>+77785919435</strong></p>
+    </div>
+
+    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="slider-image" style="background-image: url('Glavgori.jpg');"></div>
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Бренд M.Z.S - качество</h5>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="slider-image" style="background-image: url('Glavgori2.webp');"></div>
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Лучшие товары для рыбалки</h5>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="slider-image" style="background-image: url('Glavgori3.webp');"></div>
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Доступные цены и качество</h5>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <a href="#" class="btn-main" data-bs-toggle="modal" data-bs-target="#shopModal">Перейти в магазин</a>
+
+    <!-- Кнопка корзины -->
+    <a href="#" class="btn-main" data-bs-toggle="modal" data-bs-target="#cartModal">Открыть корзину</a>
+
+    <div class="features container">
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                <div class="feature-card">
+                    <img src="выгода.PNG" alt="Выгода">
+                    <h6>Выгода</h6>
+                    <p>Низкие цены - всегда</p>
+                    <a href="#">Подробнее</a>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="feature-card">
+                    <img src="Удочка.PNG" alt="Бренд">
+                    <h6>Бренд</h6>
+                    <p>Уникальный бренд M.Z.S</p>
+                    <a href="#">Подробнее</a>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="feature-card">
+                    <img src="качество.PNG" alt="Качественный сервис">
+                    <h6>Качественный сервис</h6>
+                    <p>Поможем с консультацией</p>
+                    <a href="#">Подробнее</a>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="feature-card">
+                    <img src="разнообразие.PNG" alt="Разнообразие">
+                    <h6>Разнообразие</h6>
+                    <p>Более 10,000 товаров</p>
+                    <a href="#">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h6>О нас</h6>
+        <p>W.P.E - ваш надежный рыболовный партнер.</p>
+        <a href="#" class="btn-about" data-bs-toggle="modal" data-bs-target="#aboutModal">Узнать больше</a>
+    </div>
+
+    <!-- Modal для магазина -->
+    <div class="modal fade" id="shopModal" tabindex="-1" aria-labelledby="shopModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="shopModalLabel">Магазин товаров</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="productSearch" class="form-control mb-4" placeholder="Поиск по товарам" oninput="filterProducts()">
+                    <label for="priceFilter">Фильтр по цене:</label>
+                    <select id="priceFilter" class="form-control mb-4" onchange="filterProducts()">
+                        <option value="">Все цены</option>
+                        <option value="low">До 5000</option>
+                        <option value="medium">5000 - 10000</option>
+                        <option value="high">Более 10000</option>
+                    </select>
+
+                    <div class="row" id="productList">
+                        <!-- Продукты будут динамически загружаться сюда -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal для корзины -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cartModalLabel">Ваша корзина</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body cart-modal">
+                    <div id="cartItems">
+                        <!-- Здесь будут отображаться добавленные товары -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Сценарий для поиска товаров и добавления в корзину -->
+    <script>
+        const products = [
+            { name: 'Удочка M.Z.S', price: 4000, image: 'удочка1.jpg' },
+            { name: 'Крючки для рыбалки', price: 800, image: 'kruchki.jpg' },
+            { name: 'Кошелек для рыбака', price: 3500, image: 'koshelek.jpg' },
+            { name: 'Катушка Shimano', price: 12000, image: 'katushka.jpg' }
+        ];
+
+        let cart = [];
+
+        // Отображение товаров
+        function displayProducts(productsToDisplay) {
+            const productList = document.getElementById('productList');
+            productList.innerHTML = '';
+            productsToDisplay.forEach(product => {
+                const productItem = document.createElement('div');
+                productItem.classList.add('col-6', 'col-md-3');
+                productItem.innerHTML = `
+                    <div class="product-item">
+                        <img src="${product.image}" alt="${product.name}">
+                        <h5>${product.name}</h5>
+                        <p>Цена: <span class="price">${product.price}₽</span></p>
+                        <button class="btn-cart" onclick="addToCart('${product.name}', ${product.price}, '${product.image}')">В корзину</button>
+                    </div>
+                `;
+                productList.appendChild(productItem);
+            });
+        }
+
+        // Фильтрация товаров
+        function filterProducts() {
+            const searchQuery = document.getElementById('productSearch').value.toLowerCase();
+            const priceFilter = document.getElementById('priceFilter').value;
+
+            const filteredProducts = products.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(searchQuery);
+                const matchesPrice = priceFilter === '' || 
+                    (priceFilter === 'low' && product.price <= 5000) ||
+                    (priceFilter === 'medium' && product.price >= 5000 && product.price <= 10000) ||
+                    (priceFilter === 'high' && product.price > 10000);
+                return matchesSearch && matchesPrice;
+            });
+
+            displayProducts(filteredProducts);
+        }
+
+        // Добавление товара в корзину
+        function addToCart(productName, productPrice, productImage) {
+            const cartItem = { name: productName, price: productPrice, image: productImage };
+            cart.push(cartItem);
+            alert(`Товар ${productName} добавлен в корзину!`);
+            updateCart();
+        }
+
+        // Обновление содержимого корзины
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            cartItems.innerHTML = '';
+            cart.forEach((item, index) => {
+                const cartItem = document.createElement('div');
+                cartItem.classList.add('cart-item');
+                cartItem.innerHTML = `
+                    <h6>${item.name} - ${item.price}₽</h6>
+                    <button class="btn-remove" onclick="removeFromCart(${index})">Удалить</button>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+        }
+
+        // Удаление товара из корзины
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        // Изначально отображаем все товары
+        displayProducts(products);
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
